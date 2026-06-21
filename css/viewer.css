@@ -1,0 +1,129 @@
+/* Viewer — congregation display (layout only; typography in display.css) */
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+}
+
+body {
+  background: var(--theme-bg, #0f0f0f);
+  color: var(--theme-text, #f5f5f5);
+}
+
+#viewer.presentation-display {
+  --fit-scale: 1;
+  --viewer-font-scale: 1;
+  --display-book-size: clamp(2rem, 4vmin + 1rem, 5rem);
+  --display-chapter-size: clamp(1.35rem, 3vmin + 0.5rem, 3.5rem);
+  --display-verse-size: clamp(2rem, 6.5vmin + 1rem, 10rem);
+  --display-footer-size: clamp(1rem, 2vmin + 0.35rem, 2.5rem);
+  --display-max-width: min(88vw, 1500px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  padding: clamp(1rem, 2.5vmin, 2.5rem) clamp(1.5rem, 3vw, 3rem);
+  box-sizing: border-box;
+}
+
+#viewer.presentation-display .presentation-display__header,
+#viewer.presentation-display .presentation-display__verses,
+#viewer.presentation-display .presentation-display__footer {
+  width: 100%;
+  max-width: var(--display-max-width);
+}
+
+/* Projector uses --viewer-font-scale instead of --font-scale */
+#viewer.presentation-display .presentation-display__book {
+  font-size: calc(var(--display-book-size) * var(--viewer-font-scale, 1) * var(--fit-scale, 1));
+}
+
+#viewer.presentation-display .presentation-display__chapter {
+  font-size: calc(var(--display-chapter-size) * var(--viewer-font-scale, 1) * var(--fit-scale, 1));
+}
+
+#viewer.presentation-display .presentation-display__verses .verse {
+  font-size: calc(var(--display-verse-size) * var(--viewer-font-scale, 1) * var(--fit-scale, 1));
+}
+
+#viewer.presentation-display .presentation-display__footer {
+  font-size: calc(var(--display-footer-size) * var(--viewer-font-scale, 1) * var(--fit-scale, 1));
+}
+
+#viewer.presentation-display .presentation-display__empty {
+  font-size: calc(1rem * var(--viewer-font-scale, 1) * var(--fit-scale, 1));
+}
+
+/* Whole chapter — scroll mode */
+html.viewer-chapter-scroll,
+html.viewer-chapter-scroll body {
+  overflow: auto;
+  height: auto;
+}
+
+html.viewer-chapter-scroll #viewer.presentation-display {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-y: auto;
+  justify-content: flex-start;
+  padding-top: clamp(1.5rem, 4vmin, 3rem);
+  padding-bottom: clamp(2rem, 5vmin, 4rem);
+}
+
+html.viewer-chapter-scroll #viewer.presentation-display .presentation-display__verses .verse {
+  margin-bottom: 0.35em;
+}
+
+#viewer.presentation-display.viewer-chapter-fit {
+  padding: 0.6rem 1rem;
+}
+
+#viewer.presentation-display.viewer-chapter-fit .presentation-display__header {
+  margin-bottom: 0.5rem;
+}
+
+#viewer.presentation-display.viewer-chapter-fit .presentation-display__verses {
+  line-height: 1.32;
+}
+
+#viewer.presentation-display.viewer-chapter-fit .presentation-display__verses .verse {
+  margin-bottom: 0.15em;
+}
+
+#viewer.presentation-display.viewer-chapter-fit .presentation-display__footer {
+  margin-top: 0.75rem;
+}
+
+#screen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+#screen-overlay[data-mode="black"] {
+  background: #000;
+  display: block;
+}
+
+#screen-overlay[data-mode="white"] {
+  background: #fff;
+  display: block;
+}
+
+.instruction-banner {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  color: #fde68a;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  z-index: 200;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  max-width: 90vw;
+  text-align: center;
+}

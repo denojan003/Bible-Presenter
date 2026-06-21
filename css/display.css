@@ -1,0 +1,113 @@
+/**
+ * Shared presentation display — presenter preview + projector viewer.
+ * Preview uses fixed rem sizes; viewer adds vmin base + --fit-scale auto-sizing.
+ */
+
+html {
+  font-size: 16px;
+}
+
+:root {
+  --font-scale: 1;
+  --fit-scale: 1;
+  --display-book-size: 1.5rem;
+  --display-chapter-size: 1rem;
+  --display-verse-size: 1.35rem;
+  --display-footer-size: 0.85rem;
+  --display-line-height: 1.5;
+  --display-max-width: 50ch;
+}
+
+.presentation-display {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: var(--theme-bg, #0f0f0f);
+  color: var(--theme-text, #f5f5f5);
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.presentation-display__header {
+  margin-bottom: 1.5rem;
+  width: 100%;
+  max-width: var(--display-max-width);
+}
+
+.presentation-display__book {
+  display: block;
+  font-size: calc(var(--display-book-size) * var(--font-scale) * var(--fit-scale, 1));
+  font-weight: 600;
+  color: var(--theme-accent, #c9a227);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.presentation-display__chapter {
+  display: block;
+  font-size: calc(var(--display-chapter-size) * var(--font-scale) * var(--fit-scale, 1));
+  color: var(--theme-muted, #9ca3af);
+  margin-top: 0.25em;
+  line-height: 1.2;
+}
+
+.presentation-display__chapter:empty {
+  display: none;
+}
+
+.presentation-display__verses {
+  width: 100%;
+  max-width: var(--display-max-width);
+  line-height: var(--display-line-height);
+  margin: 0 auto;
+}
+
+.presentation-display__verses .verse {
+  font-size: calc(var(--display-verse-size) * var(--font-scale) * var(--fit-scale, 1));
+  margin-bottom: 0.5em;
+  text-align: center;
+}
+
+.presentation-display__verses .verse--dimmed {
+  opacity: 0.4;
+}
+
+.presentation-display__verses .verse--active {
+  opacity: 1;
+}
+
+.presentation-display__verses .verse-num {
+  font-size: 0.6em;
+  color: var(--theme-accent, #c9a227);
+  margin-right: 0.35em;
+  font-weight: 600;
+  vertical-align: super;
+}
+
+.presentation-display__footer {
+  margin-top: 1.5rem;
+  font-size: calc(var(--display-footer-size) * var(--font-scale) * var(--fit-scale, 1));
+  color: var(--theme-muted, #9ca3af);
+  width: 100%;
+  max-width: var(--display-max-width);
+}
+
+.presentation-display__footer:empty {
+  display: none;
+}
+
+.presentation-display__empty {
+  font-size: calc(1rem * var(--font-scale) * var(--fit-scale, 1));
+  color: var(--theme-muted, #9ca3af);
+  opacity: 0.6;
+}
+
+[data-theme="high-contrast"] .presentation-display__verses .verse-num {
+  color: #ffffff;
+}
+
+[data-theme="minimal"] .presentation-display__book {
+  color: var(--theme-text);
+}

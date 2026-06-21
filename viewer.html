@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bible Viewer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/display.css">
+  <link rel="stylesheet" href="css/viewer.css">
+</head>
+<body>
+  <main id="viewer" class="presentation-display">
+    <header class="presentation-display__header">
+      <h1 class="presentation-display__book" id="book-name"></h1>
+      <span class="presentation-display__chapter" id="chapter-num"></span>
+    </header>
+    <section class="presentation-display__verses" id="verse-container" aria-live="polite"></section>
+    <footer class="presentation-display__footer" id="viewer-footer"></footer>
+  </main>
+
+  <div id="screen-overlay" hidden aria-hidden="true"></div>
+
+  <div id="instruction-banner" class="instruction-banner" hidden>
+    Drag this window to the projector and press F for fullscreen.
+  </div>
+
+  <script type="module" src="js/viewer.js"></script>
+</body>
+</html>

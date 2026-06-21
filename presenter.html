@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bible Presenter</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/display.css">
+  <link rel="stylesheet" href="css/presenter.css">
+</head>
+<body>
+  <div class="presenter-app">
+    <header class="presenter-header">
+      <div class="presenter-header__brand">
+        <h1>Bible Presenter</h1>
+      </div>
+      <div class="presenter-header__status">
+        <div class="status-item" title="Connection status">
+          <span class="status-dot status-dot--disconnected" id="connection-dot"></span>
+          <span id="connection-status">Disconnected</span>
+        </div>
+        <div class="status-item" title="Viewer status">
+          <span id="viewer-status">Closed</span>
+        </div>
+        <div class="status-item status-item--clock" id="clock"></div>
+        <div class="status-item status-item--timer">
+          <span id="timer-display">00:00</span>
+          <button type="button" class="btn btn--sm" id="btn-timer-reset" title="Reset timer">Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="status-banner" class="banner-info" hidden></div>
+
+    <main class="presenter-main">
+      <aside class="presenter-controls card">
+        <section class="control-section">
+          <h2>Search</h2>
+          <div class="form-group">
+            <label for="search-input">Quick search (type reference)</label>
+            <input type="text" id="search-input" class="form-input"
+              placeholder="e.g. John 3:16 or Genesis 1" autocomplete="off">
+          </div>
+          <button type="button" class="btn" id="btn-search" style="width:100%">Search by Text</button>
+          <p id="search-error" class="search-error" hidden></p>
+        </section>
+
+        <section class="control-section">
+          <h2>Select Passage</h2>
+          <div class="form-group">
+            <label for="translation-select">Translation</label>
+            <select id="translation-select" class="form-select">
+              <option value="web">World English Bible</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="book-select">Book</label>
+            <select id="book-select" class="form-select">
+              <option value="">— Select book —</option>
+            </select>
+          </div>
+          <div class="picker-row">
+            <div class="form-group">
+              <label for="chapter-select">Chapter</label>
+              <select id="chapter-select" class="form-select" disabled>
+                <option value="">—</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="verse-select">Verse</label>
+              <select id="verse-select" class="form-select" disabled>
+                <option value="">—</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn--primary" id="btn-present-picker" style="width:100%" disabled>
+            Present Passage
+          </button>
+          <p id="picker-status" class="picker-status" hidden></p>
+        </section>
+
+        <section class="control-section">
+          <h2>Navigation</h2>
+          <div class="btn-group--grid">
+            <button type="button" class="btn" id="btn-prev-chapter">◀◀ Chapter</button>
+            <button type="button" class="btn" id="btn-next-chapter">Chapter ▶▶</button>
+            <button type="button" class="btn" id="btn-prev-verse">◀ Verse</button>
+            <button type="button" class="btn" id="btn-next-verse">Verse ▶</button>
+          </div>
+        </section>
+
+        <section class="control-section">
+          <h2>Display</h2>
+          <div class="btn-group display-actions">
+            <button type="button" class="btn btn--primary btn--display-main" id="btn-second-monitor" title="Open viewer on projector / extended display">
+              View on Second Monitor
+            </button>
+            <button type="button" class="btn" id="btn-open-viewer">Open Viewer (This Screen)</button>
+            <button type="button" class="btn" id="btn-choose-monitor">Choose Monitor…</button>
+            <button type="button" class="btn" id="btn-fullscreen">Fullscreen Viewer</button>
+          </div>
+          <p class="control-hint">Use <strong>View on Second Monitor</strong> when your projector is on extended display.</p>
+        </section>
+
+        <section class="control-section">
+          <h2>Screen</h2>
+          <div class="btn-group">
+            <button type="button" class="btn btn--danger" id="btn-black">Black Screen</button>
+            <button type="button" class="btn" id="btn-white" style="background:#fff;color:#000;border-color:#ccc">White Screen</button>
+          </div>
+        </section>
+
+        <section class="control-section">
+          <h2>Projector Font</h2>
+          <p class="control-hint">Second display / projector only.</p>
+          <div class="form-group">
+            <label for="viewer-font-preset">Size preset</label>
+            <select id="viewer-font-preset" class="form-select">
+              <option value="normal">Normal</option>
+              <option value="large" selected>Large</option>
+              <option value="xlarge">Extra Large</option>
+              <option value="huge">Huge</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="viewer-font-slider">Fine tune (<span id="viewer-font-value">0</span>)</label>
+            <input type="range" id="viewer-font-slider" class="font-slider" min="-5" max="15" value="0" step="1">
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn--icon" id="btn-viewer-font-decrease" title="Decrease projector font">−</button>
+            <button type="button" class="btn" id="btn-viewer-font-reset">Reset</button>
+            <button type="button" class="btn btn--icon" id="btn-viewer-font-increase" title="Increase projector font">+</button>
+          </div>
+          <div class="form-group">
+            <label for="viewer-chapter-mode">Whole chapter</label>
+            <select id="viewer-chapter-mode" class="form-select">
+              <option value="fit">Fit entire chapter on screen</option>
+              <option value="scroll">Allow scroll if needed</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="control-section">
+          <h2>Theme</h2>
+          <select id="theme-select" class="form-select">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+            <option value="blue">Blue</option>
+            <option value="minimal">Minimal</option>
+            <option value="high-contrast">High Contrast</option>
+          </select>
+        </section>
+      </aside>
+
+      <section class="presenter-preview card">
+        <h2 class="preview-label">Preview</h2>
+        <div class="preview-frame presentation-display" id="preview-frame" data-theme="dark">
+          <header class="presentation-display__header">
+            <span class="presentation-display__book" id="preview-book"></span>
+            <span class="presentation-display__chapter" id="preview-chapter"></span>
+          </header>
+          <div class="presentation-display__verses" id="preview-verses">
+            <p class="presentation-display__empty">Search for a passage to begin</p>
+          </div>
+          <footer class="presentation-display__footer" id="preview-footer"></footer>
+        </div>
+      </section>
+
+      <aside class="presenter-sidebar">
+        <section class="card sidebar-section">
+          <h2>Recent</h2>
+          <ul class="sidebar-list" id="recent-list"></ul>
+        </section>
+        <section class="card sidebar-section">
+          <h2>Favorites</h2>
+          <ul class="sidebar-list" id="favorites-list"></ul>
+        </section>
+        <section class="card sidebar-section">
+          <h2>History</h2>
+          <ul class="sidebar-list" id="history-list"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="presenter-statusbar">
+      <span><strong>Reference:</strong> <span id="current-reference">—</span></span>
+      <span><strong>Translation:</strong> <span id="current-translation">—</span></span>
+      <span><strong>Projector font:</strong> <span id="current-viewer-font">Large</span></span>
+    </footer>
+
+    <details class="debug-panel" id="debug-panel">
+      <summary>Debug Panel</summary>
+      <div class="debug-content">
+        <div class="debug-grid">
+          <div><strong>Current Monitor:</strong> <span id="debug-monitor">—</span></div>
+          <div><strong>Available Monitors:</strong> <span id="debug-monitors">—</span></div>
+          <div><strong>API Support:</strong> <span id="debug-api">—</span></div>
+          <div><strong>BroadcastChannel:</strong> <span id="debug-broadcast">—</span></div>
+          <div><strong>Current Verse:</strong> <span id="debug-verse">—</span></div>
+          <div><strong>Translation:</strong> <span id="debug-translation">—</span></div>
+          <div><strong>Font Size:</strong> <span id="debug-font">—</span></div>
+          <div><strong>Fullscreen:</strong> <span id="debug-fullscreen">—</span></div>
+          <div><strong>Viewer Connection:</strong> <span id="debug-viewer">—</span></div>
+        </div>
+        <div class="debug-compat" id="debug-compat"></div>
+        <div class="debug-messages">
+          <div>
+            <h3>Messages Sent</h3>
+            <pre id="debug-sent"></pre>
+          </div>
+          <div>
+            <h3>Messages Received</h3>
+            <pre id="debug-received"></pre>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <script type="module" src="js/presenter.js"></script>
+</body>
+</html>
